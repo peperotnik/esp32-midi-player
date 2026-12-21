@@ -41,6 +41,7 @@ OLED VCC goes to 3V3 and GND to GND. [`diagram.json`](diagram.json) has the
 exact wiring.
 
 <img src="docs/prototype.jpg" alt="Breadboard prototype" width="480" />
+(sorry for breadboard ＞﹏＜)
 
 ## Controls
 
