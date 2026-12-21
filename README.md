@@ -40,6 +40,17 @@ It runs in the [Wokwi](https://wokwi.com) simulator and on real hardware.
 OLED VCC goes to 3V3 and GND to GND. [`diagram.json`](diagram.json) has the
 exact wiring.
 
+```mermaid
+flowchart LR
+    BTN["Buttons<br/>VOL+ / VOL- / PLAY"] -->|GPIO| MCU
+    MCU["ESP32-C3<br/>RISC-V, 160 MHz<br/>8 kHz synth, 39 kHz PWM"] -->|I2C| OLED["OLED SSD1306<br/>128x64, 3.3V"]
+    MCU -->|GPIO 3 PWM| RC["RC Filter<br/>1 kΩ, 10 nF"]
+    RC --> AMP["PAM8403<br/>Class-D, 3W BTL"]
+    MCU -->|5V + 470 µF| AMP
+    AMP --> SPK["Speaker<br/>4 Ω, 3W"]
+```
+*For Wokwi or a minimal build, a passive buzzer can be connected directly to GPIO 3 and GND instead of the RC filter and PAM8403.*[cite: 2, 26]
+
 <img src="docs/prototype.jpg" alt="Breadboard prototype" width="480" />
 (sorry for breadboard ＞﹏＜)
 
