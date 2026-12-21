@@ -236,6 +236,8 @@ void loadSong(int s) {
 }
 
 void startNote(const Note &nt) {
+  // Reject notes that would index past LEVEL/MONO/holdMul (part), drumMul (drum midi) or incTab (pitch).
+  if (nt.part > 5 || (nt.part == 5 ? nt.midi > 2 : nt.midi > 127)) return;
   int pick = -1;
   for (int i = 0; i < 8 && pick < 0; i++)
     if (MONO[nt.part] && v[i].env > 0 && v[i].part == nt.part && v[i].startStep < step) pick = i;
