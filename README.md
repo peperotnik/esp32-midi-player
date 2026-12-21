@@ -43,7 +43,7 @@ exact wiring.
 ```mermaid
 flowchart LR
     BTN["Buttons<br/>VOL+ / VOL- / PLAY"] -->|GPIO| MCU
-    MCU["ESP32-C3<br/>RISC-V, 160 MHz<br/>8 kHz synth, 39 kHz PWM"] -->|I2C| OLED["OLED SSD1306<br/>128x64, 3.3V"]
+    MCU["ESP32-C3<br/>RISC-V, 160 MHz<br/>8 kHz synth<br/>39 kHz PWM"] -->|I2C| OLED["OLED SSD1306<br/>128x64, 3.3V"]
     MCU -->|GPIO 3 PWM| RC["RC Filter<br/>1 kΩ, 10 nF"]
     RC --> AMP["PAM8403<br/>Class-D, 3W BTL"]
     MCU -->|5V + 470 µF| AMP
