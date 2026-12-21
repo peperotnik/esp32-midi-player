@@ -94,6 +94,10 @@ Create an ESP32-C3 project on wokwi.com (or open the one linked in
 the simulation. Wokwi wants those three files in the project root, so they
 stay there.
 
+<img src="docs/wokwi_example.png" alt="Wokwi simulation" width="360" />
+
+Audio in Wokwi will have noticeable crackling and high-pitched noise regardless of volume. This is a simulator artifact caused by browser emulation jitter and un-filtered 39 kHz PWM aliasing - on real hardware with an RC filter (1 kΩ, 10 nF) the output is clean.
+
 ## Build and flash
 
 ```sh
