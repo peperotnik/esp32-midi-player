@@ -49,7 +49,7 @@ flowchart LR
     MCU -->|5V + 470 µF| AMP
     AMP --> SPK["Speaker<br/>4 Ω, 3W"]
 ```
-*For Wokwi or a minimal build, a passive buzzer can be connected directly to GPIO 3 and GND instead of the RC filter and PAM8403.*[cite: 2, 26]
+*For Wokwi or a minimal build, a passive buzzer can be connected directly to GPIO 3 and GND instead of the RC filter and PAM8403.*
 
 <img src="docs/prototype.jpg" alt="Breadboard prototype" width="480" />
 (sorry for breadboard ＞﹏＜)
